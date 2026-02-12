@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Santhosh ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#fff0f5,#ffe4ec);
+    text-align: center;
+    overflow-x: hidden;
+    color: #4a2c2a;
+}
+
+.section {
+    display: none;
+    padding: 60px 20px;
+}
+
+.active {
+    display: block;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #c2185b;
+}
+
+.card {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    background: #c2185b;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #880e4f;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: #ff4d88;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- 🔐 Password Section -->
+<div class="section active" id="login">
+    <h1>A Special Surprise for Santhosh ❤️</h1>
+    <p>Enter our special date (DDMMYYYY)</p>
+    <input type="password" id="password">
+    <br><br>
+    <button onclick="checkPassword()">Enter</button>
+    <p id="hint"></p>
+</div>
+
+<!-- 💌 Love Letter -->
+<div class="section" id="letter">
+    <div class="card">
+        <h2>To My Dearest Husband</h2>
+        <p id="typedText"></p>
+        <button onclick="nextSection('reasons')">Read Why I Adore You</button>
+    </div>
+</div>
+
+<!-- 💖 Reasons -->
+<div class="section" id="reasons">
+    <div class="card">
+        <h2>Reasons I Love You</h2>
+        <p id="reasonText"></p>
+        <button onclick="showReason()">Reveal Next</button>
+        <button onclick="nextSection('timeline')">Next</button>
+    </div>
+</div>
+
+<!-- ⏳ Timeline -->
+<div class="section" id="timeline">
+    <div class="card">
+        <h2>Our Love Story</h2>
+        <p>💕 The day we met — My life changed.</p>
+        <p>💍 The day we married — My forever began.</p>
+        <p>🌸 Every day with you — My favorite chapter.</p>
+        <button onclick="nextSection('question')">One More Thing...</button>
+    </div>
+</div>
+
+<!-- 😍 Question -->
+<div class="section" id="question">
+    <div class="card">
+        <h2>Will you be my forever Valentine?</h2>
+        <button onclick="celebrate()">YES ❤️</button>
+        <button id="noBtn" onmouseover="moveNo()">No 🙈</button>
+        <p id="finalMessage"></p>
+    </div>
+</div>
+
+<script>
+const correctPassword = "13072025"; // CHANGE THIS TO YOUR SPECIAL DATE
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if(input === correctPassword) {
+        nextSection('letter');
+        typeEffect();
+    } else {
+        document.getElementById("hint").innerText = "Hint: The day our forever officially began 💍❤️;
+    }
+}
+
+function nextSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* Typing effect */
+function typeEffect() {
+    const text = "Santhosh, loving you is the most beautiful chapter of my life. You are my calm, my strength, and my happiest place. I choose you every single day. ❤️";
+    let i = 0;
+    const speed = 40;
+    function typing() {
+        if(i < text.length) {
+            document.getElementById("typedText").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+/* Reasons reveal */
+const reasons = [
+"Your smile makes my world brighter ☀️",
+"You support my dreams ❤️",
+"You make me laugh always 😊",
+"You are my safest place 🤍",
+"You are my forever 💕"
+];
+
+let reasonIndex = 0;
+
+function showReason() {
+    if(reasonIndex < reasons.length) {
+        document.getElementById("reasonText").innerHTML += reasons[reasonIndex] + "<br><br>";
+        reasonIndex++;
+    }
+}
+
+/* No button moves */
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+/* Celebrate */
+function celebrate() {
+    document.getElementById("finalMessage").innerHTML = "Forever yours, Prema ❤️";
+    for(let i=0; i<50; i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Santhosh ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#fff0f5,#ffe4ec);
+    text-align: center;
+    overflow-x: hidden;
+    color: #4a2c2a;
+}
+
+.section {
+    display: none;
+    padding: 60px 20px;
+}
+
+.active {
+    display: block;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #c2185b;
+}
+
+.card {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    background: #c2185b;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #880e4f;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: #ff4d88;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- 🔐 Password Section -->
+<div class="section active" id="login">
+    <h1>A Special Surprise for Santhosh ❤️</h1>
+    <p>Enter our special date (DDMMYYYY)</p>
+    <input type="password" id="password">
+    <br><br>
+    <button onclick="checkPassword()">Enter</button>
+    <p id="hint"></p>
+</div>
+
+<!-- 💌 Love Letter -->
+<div class="section" id="letter">
+    <div class="card">
+        <h2>To My Dearest Husband</h2>
+        <p id="typedText"></p>
+        <button onclick="nextSection('reasons')">Read Why I Adore You</button>
+    </div>
+</div>
+
+<!-- 💖 Reasons -->
+<div class="section" id="reasons">
+    <div class="card">
+        <h2>Reasons I Love You</h2>
+        <p id="reasonText"></p>
+        <button onclick="showReason()">Reveal Next</button>
+        <button onclick="nextSection('timeline')">Next</button>
+    </div>
+</div>
+
+<!-- ⏳ Timeline -->
+<div class="section" id="timeline">
+    <div class="card">
+        <h2>Our Love Story</h2>
+        <p>💕 The day we met — My life changed.</p>
+        <p>💍 The day we married — My forever began.</p>
+        <p>🌸 Every day with you — My favorite chapter.</p>
+        <button onclick="nextSection('question')">One More Thing...</button>
+    </div>
+</div>
+
+<!-- 😍 Question -->
+<div class="section" id="question">
+    <div class="card">
+        <h2>Will you be my forever Valentine?</h2>
+        <button onclick="celebrate()">YES ❤️</button>
+        <button id="noBtn" onmouseover="moveNo()">No 🙈</button>
+        <p id="finalMessage"></p>
+    </div>
+</div>
+
+<script>
+const correctPassword = "13072026"; // CHANGE THIS TO YOUR SPECIAL DATE
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if(input === correctPassword) {
+        nextSection('letter');
+        typeEffect();
+    } else {
+        document.getElementById("hint").innerText = "Hint: The day our officially forever began♾️❤️💍";
+    }
+}
+
+function nextSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* Typing effect */
+function typeEffect() {
+    const text = "My love, you are not just my husband, you are my home. In your arms, I find comfort. In your smile, I find happiness. In your love, I find my forever. No matter what life brings, I will always walk beside you, holding your hand and choosing you again and again❤️❤️";
+    let i = 0;
+    const speed = 40;
+    function typing() {
+        if(i < text.length) {
+            document.getElementById("typedText").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+/* Reasons reveal */
+const reasons = [
+"We fight, we argue, we cry sometimes…",
+"But we never give up on each other ❤️",
+"Even in anger, there is love between us 🤍",
+"At the end of the day, it is always you and me — together.",
+"And that is the kind of love I want for a lifetime 💕"
+];
+
+let reasonIndex = 0;
+
+function showReason() {
+    if(reasonIndex < reasons.length) {
+        document.getElementById("reasonText").innerHTML += reasons[reasonIndex] + "<br><br>";
+        reasonIndex++;
+    }
+}
+
+/* No button moves */
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+/* Celebrate */
+function celebrate() {
+    document.getElementById("finalMessage").innerHTML = "Forever yours, Preethi❤️";
+    for(let i=0; i<50; i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+}
+</script>
+
+</body>
+</html>
